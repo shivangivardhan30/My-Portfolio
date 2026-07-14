@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shivangi Vardhan | Verified Certificates Gallery</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --card-bg: rgba(17, 24, 39, 0.65);
+      --primary: #7C3AED;
+      --accent: #22D3EE;
+      --text: #F9FAFB;
+      --text-muted: #9CA3AF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-w: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 2.5rem;
+      letter-spacing: -0.05em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #7C3AED, #22D3EE);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(124, 58, 237, 0.3);
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
+    }
+
+    .preview-container {
+      aspect-ratio: 4/3;
+      background: #030712;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover .preview-img {
+      opacity: 1;
+    }
+
+    .pdf-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .pdf-icon {
+      font-size: 2.5rem;
+    }
+
+    .info {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .issuer {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFF;
+    }
+
+    .btn-primary:hover {
+      background: #8B5CF6;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 2rem;
+      transition: color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      color: #FFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-btn">← Back to Portfolio</a>
+    
+    <header>
+      <h1>Shivangi Vardhan</h1>
+      <p class="subtitle">Verified Technical Licenses & Certifications Directory</p>
+    </header>
+
+    <div class="grid">
+      <!-- Gemini -->
+      <div class="card">
+        <div class="preview-container">
+          <img src="Gemini_Certified_Student.jpg" class="preview-img" alt="Gemini Certified Student Preview">
+        </div>
+        <div class="info">
+          <div>
+            <h3>Gemini Certified Student</h3>
+            <p class="issuer">Google for Education</p>
+          </div>
+          <div class="actions">
+            <a href="Gemini_Certified_Student.jpg" target="_blank" class="btn btn-primary">Open Full Image</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- NodeJs -->
+      <div class="card">
+        <div class="preview-container">
+          <img src="NodeJs_ExpressJs_MongoDB.jpg" class="preview-img" alt="NodeJs + ExpressJs + MongoDB Preview">
+        </div>
+        <div class="info">
+          <div>
+            <h3>NodeJs + ExpressJs + MongoDB</h3>
+            <p class="issuer">KnowledgeGate (Score: 98%)</p>
+          </div>
+          <div class="actions">
+            <a href="NodeJs_ExpressJs_MongoDB.jpg" target="_blank" class="btn btn-primary">Open Full Image</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tata -->
+      <div class="card">
+        <div class="preview-container">
+          <img src="Tata_Data_Analytics_Forage.jpg" class="preview-img" alt="Tata Data Analytics Forage Preview">
+        </div>
+        <div class="info">
+          <div>
+            <h3>GenAI Powered Data Analytics</h3>
+            <p class="issuer">Tata Group × Forage</p>
+          </div>
+          <div class="actions">
+            <a href="Tata_Data_Analytics_Forage.jpg" target="_blank" class="btn btn-primary">Open Full Image</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ML -->
+      <div class="card">
+        <div class="preview-container">
+          <img src="Machine_Learning_using_Python.jpg" class="preview-img" alt="Machine Learning using Python Preview">
+        </div>
+        <div class="info">
+          <div>
+            <h3>Machine Learning using Python</h3>
+            <p class="issuer">Simplilearn SkillUp</p>
+          </div>
+          <div class="actions">
+            <a href="Machine_Learning_using_Python.jpg" target="_blank" class="btn btn-primary">Open Full Image</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SynergiX -->
+      <div class="card">
+        <div class="preview-container">
+          <img src="SynergiX_Buildstation_Appreciation.jpg" class="preview-img" alt="SynergiX Buildstation Preview">
+        </div>
+        <div class="info">
+          <div>
+            <h3>SynergiX Buildstation appreciation</h3>
+            <p class="issuer">Builder Base & Codora.ai</p>
+          </div>
+          <div class="actions">
+            <a href="SynergiX_Buildstation_Appreciation.jpg" target="_blank" class="btn btn-primary">Open Full Image</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Shivangi Vardhan. Locally hosted verified certificate bank.</p>
+    </footer>
+  </div>
+</body>
+</html>
